@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Waste Management</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">♻</span><div><strong>CleanCity</strong><small>Smart Waste Management</small></div></div>
+    <nav><a href="#dashboard">Dashboard</a><a href="#report">Report Issue</a><a href="#reports">Reports</a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">A cleaner community starts with us</p>
+        <h1>Make your neighbourhood<br><span>cleaner and greener.</span></h1>
+        <p class="hero-copy">Report overflowing bins and waste disposal problems. Follow each report until it is resolved.</p>
+        <a class="primary-link" href="#report">Report a waste issue</a>
+      </div>
+      <div class="hero-art" aria-label="Illustration of recycling bins">
+        <div class="sun"></div><div class="leaf leaf-one">✦</div><div class="bin bin-green"><b>♻</b><small>RECYCLE</small></div><div class="bin bin-blue"><b>▤</b><small>WASTE</small></div><div class="ground"></div>
+      </div>
+    </section>
+
+    <section id="dashboard" class="section">
+      <div class="section-heading"><div><p class="eyebrow">OVERVIEW</p><h2>Community dashboard</h2></div><span class="live-pill">● Demo data</span></div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon green">♻</span><div><p>Total reports</p><strong id="totalCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon orange">◷</span><div><p>Pending</p><strong id="pendingCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon blue">✓</span><div><p>Resolved</p><strong id="resolvedCount">0</strong></div></article>
+      </div>
+    </section>
+
+    <section id="report" class="section report-layout">
+      <div><p class="eyebrow">TAKE ACTION</p><h2>Report a waste issue</h2><p class="muted">Share a few details so the responsible team can review the problem.</p>
+        <ul class="tips"><li>📍 Give a clear location or landmark.</li><li>🗑️ Select the type of waste issue.</li><li>📝 Add useful details where possible.</li></ul>
+      </div>
+      <form id="reportForm" class="form-card">
+        <label for="reporter">Your name</label><input id="reporter" name="reporter" placeholder="Enter your name" required />
+        <label for="category">Issue type</label>
+        <select id="category" name="category" required><option value="">Select issue</option><option>Overflowing dustbin</option><option>Uncollected garbage</option><option>Illegal dumping</option><option>Waste segregation problem</option><option>Other</option></select>
+        <label for="location">Location</label><input id="location" name="location" placeholder="Street, area or nearby landmark" required />
+        <label for="description">Description</label><textarea id="description" name="description" rows="3" placeholder="Describe the issue (optional)"></textarea>
+        <button type="submit">Submit report <span>→</span></button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="reports" class="section">
+      <div class="section-heading"><div><p class="eyebrow">TRACK PROGRESS</p><h2>Recent reports</h2></div><button id="clearDemo" class="secondary-button" type="button">Clear all reports</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Report</th><th>Location</th><th>Issue</th><th>Date</th><th>Status</th><th>Action</th></tr></thead><tbody id="reportRows"><tr class="empty-row"><td colspan="6">No reports yet. Submit the first report above.</td></tr></tbody></table></div>
+      <p class="note">Demo project: reports are saved in this browser using local storage. This starter version does not send reports to a municipal authority.</p>
+    </section>
+  </main>
+  <footer>♻ CleanCity · Student project prototype</footer>
+  <script src="script.js"></script>
+</body>
+</html>
